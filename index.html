@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="card">
+  <h2>Add Expense</h2>
+  <form id="expenseForm">
+    <input type="text" id="category" placeholder="Category (Food/Travel...)" required>
+    <input type="number" id="amount" placeholder="Amount" step="0.01" required>
+    <input type="date" id="date">
+    <input type="text" id="description" placeholder="Description (optional)">
+    <button type="submit">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Filters</h2>
+  <label for="month">Month (YYYY-MM):</label>
+  <input type="month" id="month">
+  <button id="applyFilter">Apply</button>
+  <button id="clearFilter">Clear</button>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Summary</h3>
+    <div id="summary">
+      <p>Total: —</p>
+      <p>Highest: —</p>
+      <p>Lowest: —</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Category Breakdown</h3>
+    <canvas id="breakdownChart"></canvas>
+  </div>
+</section>
+
+<section class="card">
+  <h2>All Expenses</h2>
+  <table id="expenseTable">
+    <thead>
+      <tr><th>ID</th><th>Category</th><th>Amount</th><th>Date</th><th>Description</th><th>Actions</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+{% endblock %}
